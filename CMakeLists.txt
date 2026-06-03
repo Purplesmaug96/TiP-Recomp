@@ -31,8 +31,6 @@ set(RETIP_SOURCES
     src/tip_engine/CursorHooks.cpp
     src/tip_engine/GraphicsHooks.cpp
     src/tip_engine/SpaceHooks.cpp
-    src/tip_engine/DiscordRPC.cpp
-    src/tip_engine/DiscordRPC.h
     # Custom Renderer
     src/tip_engine/CustomRenderer/OpenGL_Stuff.h
     src/tip_engine/CustomRenderer/Window.cpp
@@ -75,10 +73,26 @@ set(RETIP_SOURCES
 )
 
 if(WIN32)
+    set(RETIP_DISCORD TRUE)
+else()
+    set(RETIP_DISCORD FALSE)
+endif()
+
+
+if(RETIP_DISCORD)
+	set(RETIP_SOURCES ${RETIP_SOURCES}
+		src/tip_engine/DiscordRPC.cpp
+		src/tip_engine/DiscordRPC.h
+	)
+	target_compile_definitions(retip PRIVATE RETIP_DISCORD)
+endif()
+
+if(WIN32)
     list(APPEND RETIP_SOURCES icon/app.rc)
     add_executable(retip WIN32 ${RETIP_SOURCES})
 else()
     add_executable(retip ${RETIP_SOURCES})
+	target_compile_definitions(retip PRIVATE "__int8=char" "__int16=short" "__int32=int" "__int64=long long" "__fastcall=__attribute__((fastcall))" "__stdcall=__attribute__((stdcall))")
 endif()
 
 if(RETIP_DEVELOPMENT_BUILD)
@@ -159,10 +173,18 @@ else()
         ${CMAKE_CURRENT_SOURCE_DIR}/Vendors/GLFW/lib-vc2022
         ${CMAKE_CURRENT_SOURCE_DIR}/Vendors/zlib_x64-windows-static/lib
     )
-    target_link_libraries(retip PRIVATE
-        SDL3::SDL3
-        glfw3.lib
-        opengl32.lib
-        zlib.lib
-    )
+	if(WIN32)
+		target_link_libraries(retip PRIVATE
+			SDL3::SDL3
+			glfw3.lib
+			opengl32.lib
+			zlib.lib
+		)
+	else()
+		target_link_libraries(retip PRIVATE
+			SDL3::SDL3
+			glfw
+			z
+		)
+	endif()
 endif()

@@ -44,7 +44,9 @@
 #define NOMINMAX
 #endif
 #include <cstdint>
+#ifdef _WIN32
 #include <timeapi.h>
+#endif
 #include <fstream>
 #include <thread>
 #include <atomic>
@@ -80,7 +82,9 @@ class RetipApp : public rex::ReXApp {
 
         ImPlot::CreateContext();
         //g_raw_input = runtime()->input_system()->GetRawInput();
+		#ifdef _WIN32
         timeBeginPeriod(1);
+		#endif
 
         g_input_system = static_cast<rex::input::InputSystem*>(runtime()->input_system());
         SetRetipInputUiMode(false);
@@ -94,6 +98,7 @@ class RetipApp : public rex::ReXApp {
 
         //timeBeginPeriod(1);
 
+		#ifdef RETIP_DISCORD
         Log(LogLevel::Info, "Initializing Discord RPC");
         retip::discord_rpc::Presence rpc;
         rpc.details        = "";
@@ -102,6 +107,7 @@ class RetipApp : public rex::ReXApp {
         rpc.largeImageText = "ReTiP";
         retip::discord_rpc::Start(rpc);
         Log(LogLevel::Info, "Discord RPC Initialized");
+		#endif
 
 #ifdef DEBUG_BUILD
         if(REXCVAR_GET(SolarRendererPreview)) {
@@ -133,7 +139,7 @@ class RetipApp : public rex::ReXApp {
 
             // Release the GL context so CPU_fps_hook can acquire it on its thread
             glfwMakeContextCurrent(nullptr);
-            
+
         }
         #endif
    }
@@ -141,7 +147,7 @@ class RetipApp : public rex::ReXApp {
   // void OnCreateDialogs(rex::ui::ImGuiDrawer* drawer) override {}
    void OnShutdown() override {
         Log(LogLevel::Info, "Application Shutting Down");
-     
+
         SetRetipInputUiMode(false);
         g_input_system = nullptr;
 
@@ -154,8 +160,10 @@ class RetipApp : public rex::ReXApp {
         }
         g_mouse_listener.reset();
 
+		#ifdef RETIP_DISCORD
         Log(LogLevel::Info, "Shutting down Discord RPC");
         retip::discord_rpc::Stop();
+		#endif
 
         Log(LogLevel::Info, "Cleaning up resources");
         ImPlot::DestroyContext();
@@ -201,7 +209,7 @@ class RetipApp : public rex::ReXApp {
 
         auto tipToolsDialog = new TipToolsDialog(drawer);
         drawer->AddDialog(tipToolsDialog);
-        
+
         tipToolsDialog->pages.push_back(std::make_unique<PlayerMenuPage>());
         tipToolsDialog->pages.push_back(std::make_unique<PinataMenuPage>());
         tipToolsDialog->pages.push_back(std::make_unique<PlantMenuPage>());

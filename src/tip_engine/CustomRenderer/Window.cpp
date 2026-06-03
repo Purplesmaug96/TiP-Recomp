@@ -1,18 +1,18 @@
 #include "Window.h"
 #include "OpenGL_Stuff.h"
 
+#ifdef _WIN32
 #define GLFW_EXPOSE_NATIVE_WIN32
-
 #include <GLFW/glfw3native.h> // Include this for native access
-
 
 #pragma comment(lib, "dwmapi.lib")
 
 #include <dwmapi.h>
-
+#endif
 
 void VinceWindow::EnableBlur()
 {
+	#ifdef _WIN32
 	HWND hwnd = glfwGetWin32Window(window.get());
 	if (!hwnd) return;
 
@@ -55,6 +55,7 @@ void VinceWindow::EnableBlur()
 		}
 		FreeLibrary(hModule);
 	}
+	#endif
 }
 
 void VinceWindow::init()
@@ -99,6 +100,7 @@ void VinceWindow::init()
 	glViewport(0, 0, bufferWidth, bufferHeight);
 
 	if (overlay) {
+		#ifdef _WIN32
 		HWND hwnd = glfwGetWin32Window(window.get());
 		if (hwnd) {
 			MARGINS margins = { -1, -1, -1, -1 };
@@ -108,6 +110,7 @@ void VinceWindow::init()
 			SetWindowPos(hwnd, HWND_TOPMOST, 0, 0, 0, 0,
 				SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
 		}
+		#endif
 	} else {
 		VinceWindow::EnableBlur();
 	}
@@ -115,7 +118,7 @@ void VinceWindow::init()
 
 void VinceWindow::SetupImGuiIO()
 {
-	
+
 }
 
 void VinceWindow::InitFrameBuffer()
@@ -127,6 +130,7 @@ void VinceWindow::InitFrameBuffer()
 
 void VinceWindow::SyncToOwnerWindow(void* ownerHwnd)
 {
+	#ifdef _WIN32
 	if (!ownerHwnd || !window) return;
 	HWND owner = static_cast<HWND>(ownerHwnd);
 
@@ -148,4 +152,5 @@ void VinceWindow::SyncToOwnerWindow(void* ownerHwnd)
 		glfwSetWindowPos(window.get(), topLeft.x, topLeft.y);
 		glfwSetWindowSize(window.get(), w, h);
 	}
+	#endif
 }

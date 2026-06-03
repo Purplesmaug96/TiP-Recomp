@@ -27,7 +27,6 @@
 #include <SDL3/SDL.h>
 #include <thread>
 #include <atomic>
-#include <winnt.h>
 #include "tip_engine/Globals.h"
 #include "tip_engine/CustomRenderer/engine/World/World.h"
 #include "tip_engine/CustomRenderer/engine/World/Camera.h"
@@ -228,7 +227,7 @@ void vsync_hook(PPCRegister& r10) {
   //d3d12_submit_on_primary_buffer_end
   //REXCVAR_SET(d3d12_submit_on_primary_buffer_end, false);
   //REXCVAR_SET(scribble_heap, true);
-  
+
 }
 
 inline bool VSyncBefore;
@@ -282,7 +281,7 @@ PPC_EXTERN_FUNC(rex_gardenMainGetGardenScene_824E1120) {
     uint32_t gardenScene = ctx.r3.u32;
     if (gardenScene <= 0) return;
     scene = gardenScene;
-    
+
     Log(LogLevel::Info, std::string("Current Scene: ") + sceneNameBuffer);
 
     if(REXCVAR_GET(DiscordActivity)){
@@ -300,10 +299,12 @@ PPC_EXTERN_FUNC(rex_gardenMainGetGardenScene_824E1120) {
       }else if(sceneNameView.find("aid_script_pinata_game_credits") != std::string_view::npos) {
         ActualSceneName = "Credits";
       }
+	  #ifdef RETIP_DISCORD
       retip::discord_rpc::SetDetails(std::string("In ") + ActualSceneName);
       Log(LogLevel::Info, "Discord Activity Updated");
+	  #endif
     }
-    
+
 
     if (g_SpawnRequest.pending){
       Log(LogLevel::Info, "Processing pending spawn request");
@@ -343,7 +344,7 @@ PPC_EXTERN_FUNC(rex_gardenMainGetGardenScene_824E1120) {
       ctx.f2.f64 = 1.0; //a2 (Age) 1 = adult, 0 = baby (Babies still use spawnScale)
 
       rex_spawn_supportPinataCreateGeneralEx_82575C30(ctx, base);
-      
+
       g_LastSpawnedEntity = ctx.r3.u32;
 
       ctx = saveCtx;

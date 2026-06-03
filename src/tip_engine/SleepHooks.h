@@ -3,11 +3,9 @@
 #define NOMINMAX
 #include "rex_macros.h"
 #endif
-#include <Windows.h>
 #include <cstdint>
 #include <cmath>
 #include <cstring>
-#include <timeapi.h>
 #include <rex/cvar.h>
 #include <rex/graphics/flags.h>
 #include <rex/system/kernel_state.h>
