@@ -178,7 +178,7 @@ void SpawnPinata(){
 
   if (scene == 0) return;
 
-  int item = rex::GuestToHostFunction<int>(__imp__rex_spawn_supportPinataCreateGeneralEx_82575C30,scene, 0, 0, tagID, 0, wildcard, spawnScale, 1.0);
+  int item = rex::ppc::GuestToHostFunction<int>(__imp__rex_spawn_supportPinataCreateGeneralEx_82575C30,scene, 0, 0, tagID, 0, wildcard, spawnScale, 1.0);
 }
 
 PPC_EXTERN_IMPORT(__imp__rex_spawn_supportPinataCreateGeneral_82575AB8);
@@ -190,20 +190,20 @@ PPC_EXTERN_FUNC(rex_spawn_supportPinataCreateGeneral_82575AB8) {
 
 int spawn_supportPinataCreateGeneralEx_82575C30_Hook(int a1, int a2, int a3, int a4, double spawnScale, double a6, int tagID, int a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15){
     Log(LogLevel::Info, "spawn_supportPinataCreateGeneralEx Hook Hit");
-    
+
     //spawnScale = 10.5f;
     //a6 = 3.0f;
 
     // Get the guest address of the PPC function that called this hook
     //uint32_t callerAddr = rex::GetGuestCallerAddress();
-    
+
     //char callerHex[32];
     //snprintf(callerHex, sizeof(callerHex), "0x%08X", callerAddr);
 
 
-    int item = rex::GuestToHostFunction<int>(__imp__rex_spawn_supportPinataCreateGeneralEx_82575C30, a1, a2, a3, a4, spawnScale, a6, tagID, a8, a9, a10, a11, a12, a13, a14, a15);
+    int item = rex::ppc::GuestToHostFunction<int>(__imp__rex_spawn_supportPinataCreateGeneralEx_82575C30, a1, a2, a3, a4, spawnScale, a6, tagID, a8, a9, a10, a11, a12, a13, a14, a15);
     Log(LogLevel::Info, "spawn_supportPinataCreateGeneralEx called original function");
-    
+
     std::string tagName = "Unknown";
     auto it = ItemTags.find(tagID - 1);
     if (it != ItemTags.end()) {
@@ -224,8 +224,8 @@ int spawn_supportPinataCreateGeneralEx_82575C30_Hook(int a1, int a2, int a3, int
     //logmsg += "a8=" + std::to_string(a8) + " "; //Looks like it could be a ptr
     //logmsg += "a9=" + std::to_string(a9) + " "; //Seems to always be 0
     //logmsg += "a10=" + std::to_string(a10) + " "; //Mostly 0 but sometimes 6 or 7 (Pun not intended) (Could be class?)
-    //logmsg += "a11=" + std::to_string(a11) + " "; 
-    //logmsg += "a12=" + std::to_string(a12) + " "; 
+    //logmsg += "a11=" + std::to_string(a11) + " ";
+    //logmsg += "a12=" + std::to_string(a12) + " ";
     //logmsg += "a13=" + std::to_string(a13) + " ";
     //logmsg += "a14=" + std::to_string(a14) + " ";
     //logmsg += "a15=" + std::to_string(a15) + " ";

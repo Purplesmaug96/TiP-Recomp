@@ -170,14 +170,14 @@ else:
                 # Body
                 if ret_type == "void":
                     if args_forward:
-                        out.write(f"    rex::GuestToHostFunction<void>(__imp__{full_name}, {args_forward});\n")
+                        out.write(f"    rex::ppc::GuestToHostFunction<void>(__imp__{full_name}, {args_forward});\n")
                     else:
-                        out.write(f"    rex::GuestToHostFunction<void>(__imp__{full_name});\n")
+                        out.write(f"    rex::ppc::GuestToHostFunction<void>(__imp__{full_name});\n")
                 else:
                     if args_forward:
-                        out.write(f"    return rex::GuestToHostFunction<{ret_type}>(__imp__{full_name}, {args_forward});\n")
+                        out.write(f"    return rex::ppc::GuestToHostFunction<{ret_type}>(__imp__{full_name}, {args_forward});\n")
                     else:
-                        out.write(f"    return rex::GuestToHostFunction<{ret_type}>(__imp__{full_name});\n")
+                        out.write(f"    return rex::ppc::GuestToHostFunction<{ret_type}>(__imp__{full_name});\n")
 
                 out.write("}\n\n")
 

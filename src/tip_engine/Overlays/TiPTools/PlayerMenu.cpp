@@ -12,7 +12,7 @@ inline int playerMainPtr = 0;
 REX_PPC_EXTERN_IMPORT(player_playerMainUpdateHighestAndLowestCredits_8252EDA0);
 int player_playerMainUpdateHighestAndLowestCredits_8252EDA0_Hook(int playerMain) {
     Log(LogLevel::Info, "playerMainUpdateHighestAndLowestCredits Hook Hit");
-    int result = rex::GuestToHostFunction<int>(__imp__rex_player_playerMainUpdateHighestAndLowestCredits_8252EDA0, playerMain);
+    int result = rex::ppc::GuestToHostFunction<int>(__imp__rex_player_playerMainUpdateHighestAndLowestCredits_8252EDA0, playerMain);
 
     playerMainPtr = playerMain;
 
@@ -30,7 +30,7 @@ void PlayerMenuPage::OnDraw() {
     }
 
     static constexpr int kOptionCount = 3;
-    
+
     if(playerMainPtr <= 0) {
         Log(LogLevel::Info, "Player main pointer is invalid, skipping player menu draw");
          return;
@@ -65,5 +65,5 @@ void PlayerMenuPage::OnDraw() {
     *reinterpret_cast<int*>(0x100000000ull + playerMainPtr + 4) = std::byteswap(coins);
     *reinterpret_cast<int*>(0x100000000ull + playerMainPtr + 16) = std::byteswap(experience);
     *reinterpret_cast<int*>(0x100000000ull + playerMainPtr + 20) = std::byteswap(level);
-    
+
 }
