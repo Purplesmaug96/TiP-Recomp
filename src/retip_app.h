@@ -222,10 +222,10 @@ class RetipApp : public rex::ReXApp {
     }
 };
 
-PPC_STUB(__imp__XUsbcamSetView)
-PPC_STUB(__imp__XUsbcamSetCaptureMode)
-PPC_STUB(__imp__XUsbcamSetConfig)
-PPC_STUB(__imp__XUsbcamReadFrame)
-PPC_STUB(__imp__XUsbcamDestroy)
-PPC_STUB(__imp__XUsbcamCreate)
-PPC_STUB(__imp__XUsbcamGetState)
+REX_STUB(__imp__XUsbcamSetView)
+REX_STUB(__imp__XUsbcamSetCaptureMode)
+REX_STUB(__imp__XUsbcamSetConfig)
+REX_STUB(__imp__XUsbcamReadFrame)
+REX_STUB(__imp__XUsbcamDestroy)
+REX_STUB(__imp__XUsbcamCreate)
+REX_STUB(__imp__XUsbcamGetState)

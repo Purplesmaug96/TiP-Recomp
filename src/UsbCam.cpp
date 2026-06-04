@@ -14,24 +14,24 @@ uint32_t g_camHeight = 240;
 constexpr uint32_t kFakeCamHandle = 0xCA50C001u;
 }  // namespace
 
-extern "C" PPC_FUNC(__imp__XUsbcamCreate) {
+extern "C" REX_FUNC(__imp__XUsbcamCreate) {
     (void)base;
     // Write the fake handle into the caller-provided out-parameter (r5 is a
-    // guest virtual address).  PPC_STORE_U32 handles endianness.
+    // guest virtual address).  REX_STORE_U32 handles endianness.
     if (ctx.r5.u32) {
-        PPC_STORE_U32(ctx.r5.u32, kFakeCamHandle);
+        REX_STORE_U32(ctx.r5.u32, kFakeCamHandle);
     }
     ctx.r3.u64 = 0;  // ERROR_SUCCESS
     Log(LogLevel::Error, "XUsbcamCreate called - returning fake handle");
 }
 
-extern "C" PPC_FUNC(__imp__XUsbcamDestroy) {
+extern "C" REX_FUNC(__imp__XUsbcamDestroy) {
     (void)base;
     ctx.r3.u64 = 0;
     Log(LogLevel::Error, "XUsbcamDestroy called");
 }
 
-extern "C" PPC_FUNC(__imp__XUsbcamGetState) {
+extern "C" REX_FUNC(__imp__XUsbcamGetState) {
     (void)base;
     // 2 == XCAMDEVICESTATE_INITIALIZED.  The wrapper at sub_82ACF198 only
     // returns success when GetState reports 2.
@@ -39,19 +39,19 @@ extern "C" PPC_FUNC(__imp__XUsbcamGetState) {
     Log(LogLevel::Error, "XUsbcamGetState called - returning INITIALIZED");
 }
 
-extern "C" PPC_FUNC(__imp__XUsbcamSetConfig) {
+extern "C" REX_FUNC(__imp__XUsbcamSetConfig) {
     (void)base;
     ctx.r3.u64 = 0;
     Log(LogLevel::Error, "XUsbcamSetConfig called");
 }
 
-extern "C" PPC_FUNC(__imp__XUsbcamSetView) {
+extern "C" REX_FUNC(__imp__XUsbcamSetView) {
     (void)base;
     ctx.r3.u64 = 0;
     Log(LogLevel::Error, "XUsbcamSetView called");
 }
 
-extern "C" PPC_FUNC(__imp__XUsbcamSetCaptureMode) {
+extern "C" REX_FUNC(__imp__XUsbcamSetCaptureMode) {
     (void)base;
     Log(LogLevel::Error, "XUsbcamSetCaptureMode called");
     // Wrapper packs (width << 16) | height into its arg2 and unpacks it into
@@ -65,7 +65,7 @@ extern "C" PPC_FUNC(__imp__XUsbcamSetCaptureMode) {
     ctx.r3.u64 = 0;
 }
 
-extern "C" PPC_FUNC(__imp__XUsbcamReadFrame) {
+extern "C" REX_FUNC(__imp__XUsbcamReadFrame) {
     // Fill the guest-side frame buffer with a UV gradient encoded in YUY2:
     //   pixel pair = [Y0, U, Y1, V]
     // Y is held high so brightness is constant; U ramps along X (red-ish)

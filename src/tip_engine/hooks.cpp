@@ -272,9 +272,9 @@ void PlacingBuilding_hook(){
 
 char sceneNameBuffer[126];
 
-PPC_EXTERN_IMPORT(__imp__rex_gardenMainGetGardenScene_824E1120);
-PPC_EXTERN_FUNC(rex_spawn_supportPinataCreateGeneralEx_82575C30);
-PPC_EXTERN_FUNC(rex_gardenMainGetGardenScene_824E1120) {
+REX_EXTERN(__imp__rex_gardenMainGetGardenScene_824E1120);
+REX_EXTERN(rex_spawn_supportPinataCreateGeneralEx_82575C30);
+REX_FUNC(rex_gardenMainGetGardenScene_824E1120) {
   Log(LogLevel::Info, "Get Garden Scene Hook Hit");
     __imp__rex_gardenMainGetGardenScene_824E1120(ctx, base);
 

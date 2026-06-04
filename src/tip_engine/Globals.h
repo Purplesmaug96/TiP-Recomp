@@ -52,28 +52,29 @@ inline bool IsRetipGameInputActive() {
     if (g_LockGameInput) {
         return false;
     }
-    return !g_input_system || g_input_system->IsGameInputActive();
+    return /*!g_input_system || g_input_system->IsGameInputActive()*/ false;
 }
 
 inline void SetRetipInputUiMode(bool ui_mode) {
-    if (g_RetipInputUiMode == ui_mode) {
-        return;
-    }
+	return;
+    // if (g_RetipInputUiMode == ui_mode) {
+    //     return;
+    // }
 
-    g_RetipInputUiMode = ui_mode;
-    g_LockGameInput = ui_mode;
+    // g_RetipInputUiMode = ui_mode;
+    // g_LockGameInput = ui_mode;
 
-    if (g_raw_mouse) {
-        g_raw_mouse->SetClipEnabled(!ui_mode);
-    }
+    // if (g_raw_mouse) {
+    //     g_raw_mouse->SetClipEnabled(!ui_mode);
+    // }
 
-    if (!g_input_system) {
-        return;
-    }
+    // if (!g_input_system) {
+    //     return;
+    // }
 
-    g_input_system->SetInputMode(ui_mode ? rex::input::InputMode::kUIOnly
-                                         : rex::input::InputMode::kGame);
-    g_input_system->SetShowMouseCursor(ui_mode);
+    // g_input_system->SetInputMode(ui_mode ? rex::input::InputMode::kUIOnly
+    //                                      : rex::input::InputMode::kGame);
+    // g_input_system->SetShowMouseCursor(ui_mode);
 }
 
 inline void FlushRetipMouseInput() {

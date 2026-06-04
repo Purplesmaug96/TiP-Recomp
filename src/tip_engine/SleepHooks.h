@@ -53,5 +53,5 @@ inline rex::u32 Sleep_hook(rex::u32 ms) {
 
     return 0;
 }
-PPC_HOOK(rex_Sleep_82AFCCF8, Sleep_hook);
+REX_HOOK(rex_Sleep_82AFCCF8, Sleep_hook);
 */

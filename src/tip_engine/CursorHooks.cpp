@@ -193,8 +193,8 @@ void meCursorCamCalculateZoom_822C1CE0_Hook(int camera, int controls) {
 REX_PPC_HOOK(meCursorCamCalculateZoom_822C1CE0)
 
 //rex_CXuiModule__ProcessInput_8229A968
-PPC_EXTERN_IMPORT(__imp__rex_CXuiModule__ProcessInput_8229A968);
-PPC_EXTERN_FUNC(rex_CXuiModule__ProcessInput_8229A968) {
+REX_EXTERN(__imp__rex_CXuiModule__ProcessInput_8229A968);
+REX_FUNC(rex_CXuiModule__ProcessInput_8229A968) {
     Log(LogLevel::Info, "CXuiModule__ProcessInput Hook Hit");
     if (g_LockGameInput) {
         Log(LogLevel::Info, "Game input is locked, blocking input in CXuiModule__ProcessInput");
@@ -206,8 +206,8 @@ PPC_EXTERN_FUNC(rex_CXuiModule__ProcessInput_8229A968) {
 }
 
 //rex_XInputGetKeystroke_82B0A740
-PPC_EXTERN_IMPORT(__imp__rex_XInputGetKeystroke_82B0A740);
-PPC_EXTERN_FUNC(rex_XInputGetKeystroke_82B0A740) {
+REX_EXTERN(__imp__rex_XInputGetKeystroke_82B0A740);
+REX_FUNC(rex_XInputGetKeystroke_82B0A740) {
     Log(LogLevel::Info, "XInputGetKeystroke Hook Hit");
     if (g_LockGameInput) {
         Log(LogLevel::Info, "Game input is locked, blocking input in XInputGetKeystroke");
@@ -220,8 +220,8 @@ PPC_EXTERN_FUNC(rex_XInputGetKeystroke_82B0A740) {
 
 
 //int rex_XuiProcessInput_826B2DE0(unsigned __int16 *a1)
-PPC_EXTERN_IMPORT(__imp__rex_XuiProcessInput_826B2DE0);
-PPC_EXTERN_FUNC(rex_XuiProcessInput_826B2DE0) {
+REX_EXTERN(__imp__rex_XuiProcessInput_826B2DE0);
+REX_FUNC(rex_XuiProcessInput_826B2DE0) {
     Log(LogLevel::Info, "XuiProcessInput Hook Hit");
     if (g_LockGameInput) {
         Log(LogLevel::Info, "Game input is locked, blocking input in XuiProcessInput");

@@ -1,0 +1,17 @@
+[project]
+sdk_version = "0.8.1"
+name = "retip"
+
+[entrypoint]
+file_path = "assets/default.xex"
+out_directory_path = "generated"
+includes = [
+  "config/retip_crt.toml",
+  "config/retip_ctx_ctr.toml",
+  "config/retip_midasm.toml",
+  "config/retip_hooked.toml",
+]
+
+setjmp_address = 0x82AE2EA0
+longjmp_address = 0x82AE2A60
+

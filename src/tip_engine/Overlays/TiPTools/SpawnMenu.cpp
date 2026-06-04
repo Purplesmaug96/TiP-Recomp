@@ -181,8 +181,8 @@ void SpawnPinata(){
   int item = rex::ppc::GuestToHostFunction<int>(__imp__rex_spawn_supportPinataCreateGeneralEx_82575C30,scene, 0, 0, tagID, 0, wildcard, spawnScale, 1.0);
 }
 
-PPC_EXTERN_IMPORT(__imp__rex_spawn_supportPinataCreateGeneral_82575AB8);
-PPC_EXTERN_FUNC(rex_spawn_supportPinataCreateGeneral_82575AB8) {
+REX_EXTERN(__imp__rex_spawn_supportPinataCreateGeneral_82575AB8);
+REX_FUNC(rex_spawn_supportPinataCreateGeneral_82575AB8) {
     Log(LogLevel::Info, "spawn_supportPinataCreateGeneral Hook Hit");
     __imp__rex_spawn_supportPinataCreateGeneral_82575AB8(ctx, base);
     Log(LogLevel::Info, "spawn_supportPinataCreateGeneral finished");

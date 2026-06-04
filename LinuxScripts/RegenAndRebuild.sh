@@ -3,7 +3,7 @@ set -e
 echo ================================
 echo Step 1 Running rexglue migrate
 echo ================================
-rexglue migrate --app_root .
+rexglue codegen retip_config.toml
 
 echo ================================
 echo Step 2 Configure
