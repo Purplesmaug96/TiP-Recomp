@@ -72,8 +72,14 @@ class RetipApp : public rex::ReXApp {
       rex::ui::WindowedAppContext& ctx) {
     return std::unique_ptr<RetipApp>(new RetipApp(ctx, "retip",
         PPCImageConfig));
-  }
+	}
 
+	// Override virtual hooks for customization:
+	void OnPreSetup(rex::RuntimeConfig& config) override {
+		REXCVAR_SET(mnk_mode, true);
+
+		REXCVAR_SET(mnk_sensitivity, 0.0);
+	}
 
   // Override virtual hooks for customization:
   // void OnPreSetup(rex::RuntimeConfig& config) override {}
@@ -88,6 +94,10 @@ class RetipApp : public rex::ReXApp {
 
         g_input_system = static_cast<rex::input::InputSystem*>(runtime()->input_system());
         SetRetipInputUiMode(false);
+
+		if (g_input_system) {
+			g_input_system->SetActiveCallback(IsRetipGameInputActive);
+		}
 
 
         //Force MnK driver on regardless of toml, since EXE may run from build dir without retip.toml

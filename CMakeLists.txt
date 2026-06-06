@@ -31,6 +31,7 @@ set(RETIP_SOURCES
     src/tip_engine/CursorHooks.cpp
     src/tip_engine/GraphicsHooks.cpp
     src/tip_engine/SpaceHooks.cpp
+	src/tip_engine/Globals.cpp
     # Custom Renderer
     src/tip_engine/CustomRenderer/OpenGL_Stuff.h
     src/tip_engine/CustomRenderer/Window.cpp
